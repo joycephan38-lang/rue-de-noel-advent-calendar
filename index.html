@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rue de Noël · Pick your street</title>
+<meta name="description" content="A reverse advent calendar: fifteen windows of wishes. Pick a style and make your own for free.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#d9b66b;--cream:#f6ecd9;--soft:#c9d2e6}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#0a1430;color:var(--cream);font:500 18px/1.4 "Cormorant Garamond",Georgia,serif}
+body{background:radial-gradient(ellipse at 50% -10%,#2a3f72 0%,#14224a 45%,#0a1430 100%) fixed;overflow-x:hidden}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.moon{position:fixed;top:-26px;right:-34px;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fff6d6,#f1dc9c 60%,rgba(241,220,156,0) 72%);opacity:.55;z-index:0}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:46px 18px 40px;text-align:center}
+.kick{font-style:italic;color:var(--soft);letter-spacing:.04em}
+h1{margin:6px 0 2px;font:600 clamp(40px,11vw,66px)/1 "Cormorant Garamond",serif;letter-spacing:.2em;padding-left:.2em}
+.script{font:400 clamp(28px,8vw,38px)/1.2 "Pinyon Script",cursive;color:var(--gold);min-height:46px;transition:opacity .6s}
+.sub{max-width:460px;margin:8px auto 26px;color:var(--soft);font-style:italic}
+.orn{width:150px;height:14px;margin:0 auto 8px;display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px;padding:0 4px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+.pc{position:relative;display:block;text-decoration:none;color:#3a2218;background:#f6ecd9;padding:8px 8px 12px;border-radius:4px;box-shadow:0 14px 30px rgba(0,0,0,.45),0 2px 0 rgba(255,255,255,.4) inset;transform:rotate(var(--r));transition:transform .35s cubic-bezier(.2,1.3,.4,1),box-shadow .35s;-webkit-tap-highlight-color:transparent;animation:float 6s ease-in-out infinite;animation-delay:var(--d)}
+.pc:hover,.pc:focus-visible{transform:rotate(0) translateY(-6px) scale(1.04);box-shadow:0 22px 40px rgba(0,0,0,.55);outline:none}
+.pc:focus-visible{box-shadow:0 0 0 3px var(--gold),0 22px 40px rgba(0,0,0,.55)}
+@keyframes float{50%{translate:0 -5px}}
+.pc img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px;background:#ddd}
+.pc .nm{margin-top:8px;font:600 19px/1.1 "Cormorant Garamond",serif}
+.pc .ds{font-size:14px;font-style:italic;color:#7a5a3a;line-height:1.25;margin-top:2px}
+.stamp{position:absolute;top:-8px;right:-8px;width:44px;height:52px;background:#f6ecd9;border:2px dashed #b3202c;display:grid;place-items:center;font-size:20px;transform:rotate(8deg);box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.post{position:absolute;top:18px;left:-10px;padding:2px 8px;border:1.5px solid rgba(179,32,44,.75);border-radius:99px;color:#b3202c;background:rgba(246,236,217,.9);font:600 11px/1.2 "Cormorant Garamond",serif;letter-spacing:.12em;transform:rotate(-10deg)}
+.foot{margin-top:34px;color:var(--soft);font-style:italic;font-size:16px;opacity:.8}
+.zoom{position:fixed;z-index:50;pointer-events:none;border-radius:4px;background-size:cover;background-position:center;transition:all .55s cubic-bezier(.6,0,.2,1)}
+.veil{position:fixed;inset:0;z-index:49;background:#0a1430;opacity:0;pointer-events:none;transition:opacity .45s .25s}
+.veil.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.pc{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas><div class="moon" aria-hidden="true"></div>
+<main>
+  <div class="kick">fifteen nights for the two of us</div>
+  <h1>RUE DE NOËL</h1>
+  <div class="script" id="wish">Joyeux Noël</div>
+  <svg class="orn" viewBox="0 0 150 14" aria-hidden="true"><path d="M2 7H58M92 7H148" stroke="#d8b46a"/><path d="M75 1L81 7L75 13L69 7Z" fill="#d8b46a"/><circle cx="63" cy="7" r="2" fill="#d8b46a"/><circle cx="87" cy="7" r="2" fill="#d8b46a"/></svg>
+  <p class="sub">A reverse advent calendar: fifteen windows of wishes for your person. Pick a street, peek inside, then make your own for free.</p>
+  <nav class="grid" aria-label="Choose a style">
+    <a class="pc" href="house.html" style="--r:-3deg;--d:0s"><span class="post">PARIS · DEC</span><img src="house.jpg" alt="Watercolor grand house with fifteen windows"><div class="nm">The Painted Grand House</div><div class="ds">one grand house, fifteen glowing windows</div><span class="stamp">🏠</span></a>
+    <a class="pc" href="village.html" style="--r:2.5deg;--d:-1.5s"><span class="post">ALPS · DEC</span><img src="village.jpg" alt="Watercolor village with a frozen river and skaters"><div class="nm">The Painted Village</div><div class="ds">a frozen river, skaters and a windmill</div><span class="stamp">⛸️</span></a>
+    <a class="pc" href="street.html" style="--r:-2deg;--d:-3s"><span class="post">LONDON · DEC</span><img src="street.jpg" alt="A snowy street of fifteen little houses at night"><div class="nm">The Street</div><div class="ds">walk past fifteen doors on a snowy night</div><span class="stamp">🚪</span></a>
+    <a class="pc" href="classic.html" style="--r:3deg;--d:-4.5s"><span class="post">VIENNA · DEC</span><img src="classic.jpg" alt="A storybook advent house with guards and a tree"><div class="nm">The Classic House</div><div class="ds">the storybook advent house with guards</div><span class="stamp">🎄</span></a>
+  </nav>
+  <p class="foot">Every style opens with fifteen sample wishes. Love them as they are? Open a style and tap 💌 Send as-is. Want your own? Scroll down in any style and make it yours.</p>
+</main>
+<div class="veil" id="veil"></div>
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* rotating greeting */
+const W=['Joyeux Noël','Frohe Weihnachten','Buon Natale','Feliz Navidad','Merry Christmas, my love'];let wi=0;const w=document.getElementById('wish');
+setInterval(()=>{w.style.opacity=0;setTimeout(()=>{wi=(wi+1)%W.length;w.textContent=W[wi];w.style.opacity=1},600)},3200);
+/* postcard zoom into the chosen street */
+document.querySelectorAll('.pc').forEach(a=>a.addEventListener('click',e=>{if(reduce||e.metaKey||e.ctrlKey)return;e.preventDefault();
+ const img=a.querySelector('img'),r=img.getBoundingClientRect(),z=document.createElement('div');z.className='zoom';
+ Object.assign(z.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',backgroundImage:`url(${img.src})`});document.body.appendChild(z);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{Object.assign(z.style,{left:'0px',top:'0px',width:innerWidth+'px',height:innerHeight+'px',borderRadius:'0'});document.getElementById('veil').classList.add('on')}));
+ setTimeout(()=>location.href=a.getAttribute('href'),720)}));
+addEventListener('pageshow',()=>{document.querySelectorAll('.zoom').forEach(z=>z.remove());document.getElementById('veil').classList.remove('on')});
+/* snow */
+const cv=document.getElementById('snow'),cx=cv.getContext('2d');let f=[],Wd=0,H=0;
+function size(){const d=devicePixelRatio||1;Wd=innerWidth;H=innerHeight;cv.width=Wd*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}size();addEventListener('resize',size);
+const PTR={x:-999,y:-999,on:false,t:0};const _pm=(x,y)=>{PTR.x=x;PTR.y=y;PTR.on=true;PTR.t=performance.now()};addEventListener('pointermove',e=>_pm(e.clientX,e.clientY),{passive:true});addEventListener('pointerdown',e=>_pm(e.clientX,e.clientY),{passive:true});addEventListener('touchmove',e=>{const t=e.touches[0];if(t)_pm(t.clientX,t.clientY)},{passive:true});document.addEventListener('pointerleave',()=>PTR.on=false);setInterval(()=>{if(performance.now()-PTR.t>1200)PTR.on=false},300);const SMALL=innerWidth<380;let _RC=null;addEventListener('scroll',()=>_RC=null,{passive:true});addEventListener('resize',()=>_RC=null);const RC=c=>_RC||(_RC=c.getBoundingClientRect());for(let i=0;i<(reduce?20:Math.round(135*(SMALL?.8:1)));i++){const big=Math.random()<.12;f.push({x:Math.random()*Wd,y:Math.random()*H,r:big?3+Math.random()*1.6:.6+Math.random()*2.2,s:big?.2+Math.random()*.3:.25+Math.random()*.7,w:Math.random()*6.28,o:big?.4+Math.random()*.25:.4+Math.random()*.5})}
+(function loop(){cx.clearRect(0,0,Wd,H);for(const p of f){p.y+=p.s;p.w+=.018;p.x+=Math.sin(p.w)*.35;if(PTR.on){const dx=p.x-(PTR.x-0),dy=p.y-(PTR.y-0),dd=dx*dx+dy*dy,R=78;if(dd<R*R&&dd>.5){const di=Math.sqrt(dd),k=(1-di/R)*1.6/1;p.vx=(p.vx||0)+dx/di*k;p.vy=(p.vy||0)+dy/di*k}}p.vx=(p.vx||0)*.9;p.vy=(p.vy||0)*.9;p.x+=p.vx;p.y+=p.vy;if(p.y>H+5){p.y=-5;p.x=Math.random()*Wd}cx.globalAlpha=p.o;cx.fillStyle='#fff';cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.28);cx.fill()}requestAnimationFrame(loop)})();
+}
+</script>
+</body>
+</html>
