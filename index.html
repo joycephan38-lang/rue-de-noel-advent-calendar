@@ -36,6 +36,8 @@ h1{margin:6px 0 2px;font:600 clamp(40px,11vw,66px)/1 "Cormorant Garamond",serif;
 .veil.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.pc{animation:none}}
 </style>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <canvas id="snow"></canvas><div class="moon" aria-hidden="true"></div>
@@ -73,6 +75,20 @@ function size(){const d=devicePixelRatio||1;Wd=innerWidth;H=innerHeight;cv.width
 const PTR={x:-999,y:-999,on:false,t:0};const _pm=(x,y)=>{PTR.x=x;PTR.y=y;PTR.on=true;PTR.t=performance.now()};addEventListener('pointermove',e=>_pm(e.clientX,e.clientY),{passive:true});addEventListener('pointerdown',e=>_pm(e.clientX,e.clientY),{passive:true});addEventListener('touchmove',e=>{const t=e.touches[0];if(t)_pm(t.clientX,t.clientY)},{passive:true});document.addEventListener('pointerleave',()=>PTR.on=false);setInterval(()=>{if(performance.now()-PTR.t>1200)PTR.on=false},300);const SMALL=innerWidth<380;let _RC=null;addEventListener('scroll',()=>_RC=null,{passive:true});addEventListener('resize',()=>_RC=null);const RC=c=>_RC||(_RC=c.getBoundingClientRect());for(let i=0;i<(reduce?20:Math.round(135*(SMALL?.8:1)));i++){const big=Math.random()<.12;f.push({x:Math.random()*Wd,y:Math.random()*H,r:big?3+Math.random()*1.6:.6+Math.random()*2.2,s:big?.2+Math.random()*.3:.25+Math.random()*.7,w:Math.random()*6.28,o:big?.4+Math.random()*.25:.4+Math.random()*.5})}
 (function loop(){cx.clearRect(0,0,Wd,H);for(const p of f){p.y+=p.s;p.w+=.018;p.x+=Math.sin(p.w)*.35;if(PTR.on){const dx=p.x-(PTR.x-0),dy=p.y-(PTR.y-0),dd=dx*dx+dy*dy,R=78;if(dd<R*R&&dd>.5){const di=Math.sqrt(dd),k=(1-di/R)*1.6/1;p.vx=(p.vx||0)+dx/di*k;p.vy=(p.vy||0)+dy/di*k}}p.vx=(p.vx||0)*.9;p.vy=(p.vy||0)*.9;p.x+=p.vx;p.y+=p.vy;if(p.y>H+5){p.y=-5;p.x=Math.random()*Wd}cx.globalAlpha=p.o;cx.fillStyle='#fff';cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.28);cx.fill()}requestAnimationFrame(loop)})();
 }
+</script>
+<!-- recording mode: open any page with ?demo to show taps (for screen recordings) -->
+<script>
+(function(){try{if(/[?&]demo\b/.test(location.search))sessionStorage.setItem('rdnDemo','1');if(/[?&]demo=off\b/.test(location.search))sessionStorage.removeItem('rdnDemo');if(!sessionStorage.getItem('rdnDemo'))return}catch(e){return}
+ const st=document.createElement('style');st.textContent='.rdnTap{position:fixed;z-index:2147483647;pointer-events:none;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid rgba(255,255,255,.95);background:rgba(255,255,255,.35);box-shadow:0 0 0 2px rgba(0,0,0,.25),0 0 18px rgba(255,255,255,.6);animation:rdnTap .55s ease-out forwards}@keyframes rdnTap{0%{transform:scale(.4);opacity:1}70%{opacity:.9}100%{transform:scale(1.5);opacity:0}}.rdnDot{position:fixed;z-index:2147483647;pointer-events:none;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid rgba(255,255,255,.95);box-shadow:0 0 0 2px rgba(0,0,0,.2);opacity:0;transition:opacity .15s}';
+ document.head.appendChild(st);
+ const dot=document.createElement('div');dot.className='rdnDot';document.addEventListener('DOMContentLoaded',()=>document.body.appendChild(dot));if(document.body)document.body.appendChild(dot);
+ const tap=(x,y)=>{const d=document.createElement('div');d.className='rdnTap';d.style.left=x+'px';d.style.top=y+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),600)};
+ let down=false;
+ addEventListener('pointerdown',e=>{down=true;tap(e.clientX,e.clientY);dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';dot.style.opacity=1},{capture:true,passive:true});
+ addEventListener('pointermove',e=>{if(!down&&e.pointerType!=='mouse')return;dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';if(down)dot.style.opacity=1},{capture:true,passive:true});
+ addEventListener('touchmove',e=>{const t=e.touches[0];if(t){dot.style.left=t.clientX+'px';dot.style.top=t.clientY+'px';dot.style.opacity=1}},{capture:true,passive:true});
+ const up=()=>{down=false;dot.style.opacity=0};addEventListener('pointerup',up,{capture:true});addEventListener('pointercancel',up,{capture:true});addEventListener('touchend',up,{capture:true});
+})();
 </script>
 </body>
 </html>

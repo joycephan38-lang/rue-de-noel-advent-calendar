@@ -164,7 +164,9 @@ h1{font-weight:500;letter-spacing:.34em;color:#2b211a}
 .stamp.on{opacity:.9;transform:rotate(-12deg) scale(1)}.stamp small{display:block;font-size:11px;letter-spacing:.06em}
 .sfoot{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.btn.red{background:linear-gradient(#c8323a,#8c1a22);color:#fff3e0}
 @media (prefers-reduced-motion:reduce){.santaWrap,.plus.go,.lvl.up,.lcd.flash .scr{animation:none}.sBody span{transition:none}}
-</style></head>
+</style><script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
 <body>
 <header>
   <p class="kick">fifteen nights for the two of us</p>
@@ -763,5 +765,19 @@ body.rdnFloat:not(.edit){padding-bottom:76px}
     li.querySelector('[data-k=t]').value=r.t.slice(0,50);li.querySelector('[data-k=b]').value=r.b.slice(0,220);li.querySelector('[data-k=l]').value=r.l});dirty=true}
   if((h||location.hash==='#make')&&document.getElementById('make'))setTimeout(()=>document.getElementById('make').scrollIntoView({behavior:'smooth'}),400)}
 }
+</script>
+<!-- recording mode: open any page with ?demo to show taps (for screen recordings) -->
+<script>
+(function(){try{if(/[?&]demo\b/.test(location.search))sessionStorage.setItem('rdnDemo','1');if(/[?&]demo=off\b/.test(location.search))sessionStorage.removeItem('rdnDemo');if(!sessionStorage.getItem('rdnDemo'))return}catch(e){return}
+ const st=document.createElement('style');st.textContent='.rdnTap{position:fixed;z-index:2147483647;pointer-events:none;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid rgba(255,255,255,.95);background:rgba(255,255,255,.35);box-shadow:0 0 0 2px rgba(0,0,0,.25),0 0 18px rgba(255,255,255,.6);animation:rdnTap .55s ease-out forwards}@keyframes rdnTap{0%{transform:scale(.4);opacity:1}70%{opacity:.9}100%{transform:scale(1.5);opacity:0}}.rdnDot{position:fixed;z-index:2147483647;pointer-events:none;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid rgba(255,255,255,.95);box-shadow:0 0 0 2px rgba(0,0,0,.2);opacity:0;transition:opacity .15s}';
+ document.head.appendChild(st);
+ const dot=document.createElement('div');dot.className='rdnDot';document.addEventListener('DOMContentLoaded',()=>document.body.appendChild(dot));if(document.body)document.body.appendChild(dot);
+ const tap=(x,y)=>{const d=document.createElement('div');d.className='rdnTap';d.style.left=x+'px';d.style.top=y+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),600)};
+ let down=false;
+ addEventListener('pointerdown',e=>{down=true;tap(e.clientX,e.clientY);dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';dot.style.opacity=1},{capture:true,passive:true});
+ addEventListener('pointermove',e=>{if(!down&&e.pointerType!=='mouse')return;dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';if(down)dot.style.opacity=1},{capture:true,passive:true});
+ addEventListener('touchmove',e=>{const t=e.touches[0];if(t){dot.style.left=t.clientX+'px';dot.style.top=t.clientY+'px';dot.style.opacity=1}},{capture:true,passive:true});
+ const up=()=>{down=false;dot.style.opacity=0};addEventListener('pointerup',up,{capture:true});addEventListener('pointercancel',up,{capture:true});addEventListener('touchend',up,{capture:true});
+})();
 </script>
 </body></html>

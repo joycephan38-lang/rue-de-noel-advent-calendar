@@ -142,7 +142,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .santa .seal{width:54px;height:54px;margin:4px auto 12px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#c8303c,#7d0f18);color:#f6dcc0;font-size:22px;box-shadow:0 4px 10px rgba(80,10,10,.35)}
 .santaBtn{display:block;margin:0 auto 26px;min-height:46px;padding:0 22px;border-radius:99px;border:1.5px solid var(--gold);background:rgba(10,20,44,.6);color:#f6ecd9;font:600 18px "Cormorant Garamond",serif;cursor:pointer}
 .santaBtn[hidden]{display:none}
-</style></head>
+</style><script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <pattern id="brickR" width="24" height="12" patternUnits="userSpaceOnUse"><rect width="24" height="12" fill="#9a3b2e"/><rect x="1" y="1" width="10" height="4" fill="#ab4636" opacity=".6"/><rect x="13" y="7" width="10" height="4" fill="#84311f" opacity=".5"/><path d="M0 .5H24M0 6.5H24M12 0V6M.5 6V12M23.5 6V12" stroke="#6e2a20"/></pattern>
@@ -688,5 +690,19 @@ body.rdnFloat:not(.edit){padding-bottom:76px}
     li.querySelector('[data-k=t]').value=r.t.slice(0,50);li.querySelector('[data-k=b]').value=r.b.slice(0,220);li.querySelector('[data-k=l]').value=r.l});dirty=true}
   if((h||location.hash==='#make')&&document.getElementById('make'))setTimeout(()=>document.getElementById('make').scrollIntoView({behavior:'smooth'}),400)}
 }
+</script>
+<!-- recording mode: open any page with ?demo to show taps (for screen recordings) -->
+<script>
+(function(){try{if(/[?&]demo\b/.test(location.search))sessionStorage.setItem('rdnDemo','1');if(/[?&]demo=off\b/.test(location.search))sessionStorage.removeItem('rdnDemo');if(!sessionStorage.getItem('rdnDemo'))return}catch(e){return}
+ const st=document.createElement('style');st.textContent='.rdnTap{position:fixed;z-index:2147483647;pointer-events:none;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid rgba(255,255,255,.95);background:rgba(255,255,255,.35);box-shadow:0 0 0 2px rgba(0,0,0,.25),0 0 18px rgba(255,255,255,.6);animation:rdnTap .55s ease-out forwards}@keyframes rdnTap{0%{transform:scale(.4);opacity:1}70%{opacity:.9}100%{transform:scale(1.5);opacity:0}}.rdnDot{position:fixed;z-index:2147483647;pointer-events:none;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid rgba(255,255,255,.95);box-shadow:0 0 0 2px rgba(0,0,0,.2);opacity:0;transition:opacity .15s}';
+ document.head.appendChild(st);
+ const dot=document.createElement('div');dot.className='rdnDot';document.addEventListener('DOMContentLoaded',()=>document.body.appendChild(dot));if(document.body)document.body.appendChild(dot);
+ const tap=(x,y)=>{const d=document.createElement('div');d.className='rdnTap';d.style.left=x+'px';d.style.top=y+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),600)};
+ let down=false;
+ addEventListener('pointerdown',e=>{down=true;tap(e.clientX,e.clientY);dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';dot.style.opacity=1},{capture:true,passive:true});
+ addEventListener('pointermove',e=>{if(!down&&e.pointerType!=='mouse')return;dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';if(down)dot.style.opacity=1},{capture:true,passive:true});
+ addEventListener('touchmove',e=>{const t=e.touches[0];if(t){dot.style.left=t.clientX+'px';dot.style.top=t.clientY+'px';dot.style.opacity=1}},{capture:true,passive:true});
+ const up=()=>{down=false;dot.style.opacity=0};addEventListener('pointerup',up,{capture:true});addEventListener('pointercancel',up,{capture:true});addEventListener('touchend',up,{capture:true});
+})();
 </script>
 </body></html>
