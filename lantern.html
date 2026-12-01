@@ -170,6 +170,14 @@ body.edit .dock{transform:none}
 body.edit .hud{display:none}
 .chip-lab{margin-top:10px;font:700 11px Manrope,sans-serif;letter-spacing:.12em;color:#9a5a2a;text-transform:uppercase}.chip-lab span{color:#a4261c;letter-spacing:.04em}
 #allSt{position:fixed;top:calc(12px + env(safe-area-inset-top));left:12px;z-index:30;width:46px;height:46px;border-radius:50%;border:1px solid #f2c76699;background:#4a0c14cc;display:grid;place-items:center;font-size:20px;text-decoration:none}body.edit #allSt{display:none}
+.modeSw{display:flex;gap:0;width:max-content;margin:14px auto 0;padding:4px;border-radius:99px;background:#4a0c14;border:1px solid #f2c76699}
+.modeSw[hidden]{display:none}.modeSw button{min-height:40px;padding:0 16px;border:0;border-radius:99px;background:transparent;color:#f3d3b0;font:700 13px Manrope,sans-serif;cursor:pointer}
+.modeSw button[aria-pressed=true]{background:#f2c766;color:#4a0c14}
+.modeTip{margin:6px 0 0;text-align:center;font:italic 500 15px 'Cormorant Garamond',serif;color:#f3d3b0}
+body.edit .modeSw,body.edit .modeTip{display:none}
+.op.locked{opacity:.92}.op.locked .lk{pointer-events:none;filter:drop-shadow(0 1px 1px #0008)}
+.op.no{animation:no .4s}@keyframes no{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+.dk-wait{display:flex;align-items:center;gap:8px;margin-top:8px;font:600 13px Manrope,sans-serif;color:#f6e3c4}.dk-wait input{width:20px;height:20px;min-height:0;accent-color:#f2c766}
 </style><script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head><body>
@@ -222,6 +230,8 @@ body.edit .hud{display:none}
  <div class="giftcard"><div class="tag">TONIGHT’S WISH</div><div class="big-ico" id="lIco"></div><h2 id="lt"></h2><a id="ll" class="see" target="_blank" rel="noopener">See it ↗</a></div><p id="lb"></p>
  <div class="sig" id="lsig"></div><div class="from" id="lfrom"></div><div class="chop" aria-hidden="true">福</div>
  <button type="button" id="fold">Close the door softly</button></div></div>
+<div class="modeSw" role="group" aria-label="How to open the windows"><button type="button" id="mPeek">👀 Peek at all</button><button type="button" id="mWait">⏳ One a night</button></div>
+<p class="modeTip" id="modeTip"></p>
 <button type="button" class="santaBtn" id="santaBtn" hidden>✉️ Read my letter to Santa</button>
 <div class="wrap" id="sWrap"><div class="letter cn santa" role="dialog" aria-label="A letter to Santa"><svg class="deco" aria-hidden="true"></svg>
  <div class="stamp">NORTH POLE<br>✦ 24 DEC ✦</div>
@@ -233,6 +243,7 @@ body.edit .hud{display:none}
 <button type="button" class="mkBtn" id="mkBtn">✍️ Make your own street</button>
 <div class="dock" id="dock"><div class="dk-top"><b>Make your own street</b><span id="dkCount"></span><button type="button" id="dkX" aria-label="Exit">✕</button></div>
  <div class="dk-who"><input id="mkTo" maxlength="24" placeholder="For (their name)"><input id="mkFrom" maxlength="24" placeholder="From (your name)"></div>
+ <label class="dk-wait"><input type="checkbox" id="mkWait"> Make them wait: one window a night from Dec 11</label>
  <div class="dk-btns"><button type="button" id="dkPrev">👀 Preview</button><button type="button" id="mkGo">🔗 Get my link</button></div>
  <div class="mk-out" id="mkOut" hidden><input id="mkLink" readonly><button type="button" id="mkCopy">Copy</button><p class="mk-note">Anyone with this link can open it, so only send it to your person.</p></div></div>
 <div class="wrap" id="edWrap"><div class="letter cn ed" role="dialog" aria-label="Write this window"><svg class="deco" aria-hidden="true"></svg>
@@ -290,7 +301,7 @@ $('road').innerHTML=P('M198 440H282L520 760H-40Z','#e9c49a')+[460,490,530,580,64
 
 /* ---------- doors and screens ---------- */
 const DOORS={red:{scr:'url(#scr-red)',gate:'#7a121c',stud:GOLD},pine:{scr:'url(#scr-pine)',gate:'#1f5a3a',stud:GOLD},paper:{scr:'url(#scr-paper)',gate:'#8a5a32',stud:'#f6ead2'},navy:{scr:'url(#scr-navy)',gate:'#1f2a55',stud:GOLD}};
-function windowSVG(s){const D=DOORS[OPT.door],{x,y,w,h,n,big}=s,hw=w/2;let o=`<g class="op${opened.has(n)||EDIT?' open':''}" data-n="${n}" role="button" tabindex="0" aria-label="Day ${n}">`;
+function windowSVG(s){const D=DOORS[OPT.door],{x,y,w,h,n,big}=s,hw=w/2;let o=`<g class="op${opened.has(n)||EDIT?' open':''}${isLocked(n)&&!opened.has(n)?' locked':''}" data-n="${n}" role="button" tabindex="0" aria-label="Day ${n}">`;
  o+=R(x-4,y-4,w+8,h+8,MAROON,big?6:3)+R(x,y,w,h,'url(#warm)',big?4:2);
  {const wv=cur(n),r=Math.min(w*.36,h*.26),cx=x+hw,cy=y+h*.54,sz=r*1.3,k=EDIT&&!DRAFTED.has(n)?'pencil':(wv?wv[4]:'gift'),d=k==='pencil'?'M30 8l10 10-22 22H8V30zM26 12l10 10':icoP(k);o+=`<g class="gft"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#fbf1d6" stroke="${GOLD}" stroke-width="${Math.max(1.2,r*.1)}"/><g transform="translate(${(cx-sz/2).toFixed(1)} ${(cy-sz/2).toFixed(1)}) scale(${(sz/48).toFixed(3)})"><path d="${d}" fill="none" stroke="#7a1a14" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g></g>`}
  const leaf=lx=>big?R(lx,y,hw,h,D.gate)+R(lx+3,y+3,hw-6,h-6,'none',2,`stroke="${GOLD}" stroke-width="1.4"`)+[0,1,2,3].map(r=>[0,1].map(c=>`<circle cx="${lx+hw*.3+c*hw*.4}" cy="${y+16+r*22}" r="2" fill="${D.stud}"/>`).join('')).join('')
@@ -440,11 +451,13 @@ let opened=new Set();try{opened=new Set(JSON.parse(localStorage.getItem('rdnLant
 function showLetter(n){const wv=cur(n),[ti,b,u,pr,ty,en]=wv;let d=0;d=write($('lDear'),TO?TO+',':'My love,',d);$('lIco').innerHTML=ico(ty);$('lk').textContent=(n===15?'CHRISTMAS MORNING':`DAY ${n}`)+(pr?` · ABOUT $${pr}`:'');d=write($('lt'),ti,d+150);d=write($('lb'),b,d+100);const a=$('ll');a.hidden=!u;if(u)a.href=u;d=write($('lsig'),en||ENDS[n-1],d+200);$('lfrom').textContent=FROM?'— '+FROM:'';$('lfrom').hidden=!FROM;sfx('letter');$('wrap').classList.add('show');$('wrap').querySelector('.letter').scrollTop=0}
 function write(el,text,d,step=55){el.textContent='';String(text).split(/(\s+)/).forEach(t=>{if(/^\s+$/.test(t)){el.appendChild(document.createTextNode(t));return}if(!t)return;const sp=document.createElement('span');sp.className='w';sp.style.animationDelay=d+'ms';sp.textContent=t;el.appendChild(sp);d+=step});return d}
 function save(){try{localStorage.setItem('rdnLantern',JSON.stringify([...opened]))}catch(e){}}
+function lockMarks(){document.querySelectorAll('.op.locked').forEach(g=>{const b=g.getBBox();const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x',b.x+b.width/2);t.setAttribute('y',b.y+b.height*.62);t.setAttribute('text-anchor','middle');t.setAttribute('font-size',Math.min(b.width*.42,16));t.setAttribute('class','lk');t.textContent='🔒';g.appendChild(t)})}
 function bind(){document.querySelectorAll('.op').forEach(g=>{const open=()=>{const n=+g.dataset.n;if(EDIT){openEditor(n);return}
+ if(g.classList.contains('locked')){g.classList.remove('no');void g.getBBox();g.classList.add('no');sfx('close');toast(`Patience, my love · opens ${unlockDate(n).toLocaleDateString('en-US',{month:'short',day:'numeric'})}`);return}
  if(g.classList.contains('open')){g.classList.remove('open');opened.delete(n);save();newTag=-1;stalls();sfx('close');santaCheck();unhud();return}
  if(!opened.has(n)){opened.add(n);try{localStorage.setItem('rdnLantern',JSON.stringify([...opened]))}catch(e){};newTag=n;stalls();celebrate(n)}sfx('window');g.classList.add('open');setTimeout(()=>showLetter(n),900)};
  g.addEventListener('click',open);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})})}
-function build(){sky();temple();shops();decor();stalls();bind()}
+function build(){sky();temple();shops();decor();stalls();bind();lockMarks()}
 document.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{OPT[b.dataset.k]=b.dataset.v;document.querySelectorAll(`.opts button[data-k="${b.dataset.k}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));build()}));
 const q=new URLSearchParams(location.search);if(q.get('door'))OPT.door=q.get('door');if(q.get('sky'))OPT.sky=q.get('sky');
 document.querySelectorAll('.opts button').forEach(x=>x.setAttribute('aria-pressed',OPT[x.dataset.k]===x.dataset.v));
@@ -509,8 +522,10 @@ const ENDS=["stay hydrated, stay cute", "glazed & grateful", "soft hearts only",
 const enc=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let x='';b.forEach(c=>x+=String.fromCharCode(c));return btoa(x).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const dec=t=>{const x=atob(t.replace(/-/g,'+').replace(/_/g,'/'));return JSON.parse(new TextDecoder().decode(Uint8Array.from(x,c=>c.charCodeAt(0))))};
 const safe=u=>/^https:\/\/[^\s"'<>]+$/i.test(u)?u:'';
+let WAIT=false,SENDER_WAIT=false;try{WAIT=localStorage.getItem('rdnLanternWait')==='1'}catch(e){}
+const unlockDate=n=>new Date(2026,11,10+n),isLocked=n=>WAIT&&!EDIT&&new Date()<unlockDate(n);
 let PERSONAL=false,TO='';
-try{const m=location.hash.match(/^#w=([A-Za-z0-9_-]+)$/);if(m){const o=dec(m[1]);if(o&&Array.isArray(o.d)&&o.d.length===15){WISH=o.d.map((r,i)=>[String(r[0]||'').slice(0,60),String(r[1]||'').slice(0,220),safe(String(r[2]||'')),+r[3]||0,GT[r[4]]?r[4]:'gift',String(r[5]||ENDS[i]).slice(0,60)]);PERSONAL=true;if(o.f)FROM=String(o.f).slice(0,24);if(o.t){TO=String(o.t).slice(0,24);const g=document.getElementById('gto');if(g)g.textContent='FOR '+String(o.t).slice(0,24).toUpperCase();const h=document.querySelector('.hint');if(h)h.textContent=`for ${String(o.t).slice(0,24)} · tap a glowing window to open it`}}}}catch(e){}
+try{const m=location.hash.match(/^#w=([A-Za-z0-9_-]+)$/);if(m){const o=dec(m[1]);if(o&&Array.isArray(o.d)&&o.d.length===15){WISH=o.d.map((r,i)=>[String(r[0]||'').slice(0,60),String(r[1]||'').slice(0,220),safe(String(r[2]||'')),+r[3]||0,GT[r[4]]?r[4]:'gift',String(r[5]||ENDS[i]).slice(0,60)]);PERSONAL=true;if(o.k===1){WAIT=true;SENDER_WAIT=true}else if(o.k===0)WAIT=false;if(o.f)FROM=String(o.f).slice(0,24);if(o.t){TO=String(o.t).slice(0,24);const g=document.getElementById('gto');if(g)g.textContent='FOR '+String(o.t).slice(0,24).toUpperCase();const h=document.querySelector('.hint');if(h)h.textContent=`for ${String(o.t).slice(0,24)} · tap a glowing window to open it`}}}}catch(e){}
 try{const dr=JSON.parse(localStorage.getItem('rdnLanternDraft')||'null');if(dr&&Array.isArray(dr.d)&&dr.d.length===15){DRAFT=dr.d;DRAFTED=new Set(dr.done||[])}}catch(e){}
 if(!DRAFT)DRAFT=WISH.map(r=>r.slice());
 /* ---------- fit the street to the screen ---------- */
@@ -603,6 +618,11 @@ function unhud(){shownH=hrsNow();$('hrs').textContent=shownH;hud()}
 $('lcd').addEventListener('click',()=>{toast(`⏳ ${shownH||0} hours of “what do I get her?” saved`)});
 hud();
 
+/* ---------- peek at all, or one window a night ---------- */
+function modeUI(){$('mPeek').setAttribute('aria-pressed',!WAIT);$('mWait').setAttribute('aria-pressed',WAIT);$('modeTip').textContent=WAIT?'window 1 opens Dec 11 · window 15 on Christmas Day':'every window is open to peek'}
+function setMode(w){WAIT=w;if(!PERSONAL)try{localStorage.setItem('rdnLanternWait',w?'1':'0')}catch(e){}modeUI();build();sfx('env');toast(w?'⏳ One window a night, starting Dec 11':'👀 Peek mode: all windows unlocked')}
+if(SENDER_WAIT){document.querySelector('.modeSw').hidden=true}
+$('mPeek').addEventListener('click',()=>setMode(false));$('mWait').addEventListener('click',()=>setMode(true));modeUI();
 /* ---------- toast ---------- */
 let tT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),2200)}
 /* ---------- a letter to Santa (after all 15 are open) ---------- */
@@ -643,7 +663,7 @@ $('edCancel').addEventListener('click',()=>$('edWrap').classList.remove('show'))
 $('edWrap').addEventListener('click',e=>{if(e.target.id==='edWrap')$('edWrap').classList.remove('show')});
 $('mkBtn').addEventListener('click',enterEdit);$('dkX').addEventListener('click',exitEdit);
 ['mkTo','mkFrom'].forEach(id=>$(id).addEventListener('input',saveDraft));
-const myLink=()=>location.origin+location.pathname+'#w='+enc({v:2,t:$('mkTo').value.trim(),f:$('mkFrom').value.trim(),d:DRAFT});
+const myLink=()=>location.origin+location.pathname+'#w='+enc({v:2,t:$('mkTo').value.trim(),f:$('mkFrom').value.trim(),k:$('mkWait').checked?1:0,d:DRAFT});
 $('mkGo').addEventListener('click',()=>{$('mkLink').value=myLink();$('mkOut').hidden=false;sfx('tree')});
 $('dkPrev').addEventListener('click',()=>{location.href=myLink();location.reload()});
 $('mkCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('mkLink').value);toast('Link copied 🏮')}catch(e){$('mkLink').select();toast('Select the link and copy it')}});
