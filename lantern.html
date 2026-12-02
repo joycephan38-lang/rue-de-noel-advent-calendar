@@ -133,6 +133,7 @@ body.edit .dock{transform:none}
 .dk-top button{width:40px;height:40px;border-radius:50%;border:1px solid #e8c26a88;background:transparent;color:#f6e3c4;font-size:16px;cursor:pointer}
 .dk-who{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .dock input{min-height:42px;padding:6px 10px;border:1px solid #e8c26a66;border-radius:10px;background:#6e140f;color:#fff3dc;font:500 16px 'Cormorant Garamond',serif;width:100%;box-sizing:border-box}.dock input::placeholder{color:#e8c26a99}
+.dock button#dkFill{display:block;width:100%;min-height:40px;margin-top:8px;border-radius:99px;border:1.5px dashed #f2c766;background:transparent;color:#f6e3c4;font:700 13.5px Manrope,sans-serif;cursor:pointer}
 .dk-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .dock button#dkPrev,.dock button#mkGo,.dock button#mkCopy{min-height:46px;border-radius:99px;border:0;background:#f2c766;color:#4a0c14;font:800 14px Manrope,sans-serif;cursor:pointer}
 .dock button#dkPrev{background:transparent;color:#f6e3c4;box-shadow:inset 0 0 0 1.5px #e8c26a}
@@ -178,6 +179,7 @@ body.edit .modeSw,body.edit .modeTip{display:none}
 .op.locked{opacity:.92}.op.locked .lk{pointer-events:none;filter:drop-shadow(0 1px 1px #0008)}
 .op.no{animation:no .4s}@keyframes no{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
 .dk-wait{display:flex;align-items:center;gap:8px;margin-top:8px;font:600 13px Manrope,sans-serif;color:#f6e3c4}.dk-wait input{width:20px;height:20px;min-height:0;accent-color:#f2c766}
+@media (max-width:520px){.wrap .letter.cn{zoom:.82}}
 </style><script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head><body>
@@ -230,7 +232,7 @@ body.edit .modeSw,body.edit .modeTip{display:none}
  <div class="giftcard"><div class="tag">TONIGHT’S WISH</div><div class="big-ico" id="lIco"></div><h2 id="lt"></h2><a id="ll" class="see" target="_blank" rel="noopener">See it ↗</a></div><p id="lb"></p>
  <div class="sig" id="lsig"></div><div class="from" id="lfrom"></div><div class="chop" aria-hidden="true">福</div>
  <button type="button" id="fold">Close the door softly</button></div></div>
-<div class="modeSw" role="group" aria-label="How to open the windows"><button type="button" id="mPeek">👀 Peek at all</button><button type="button" id="mWait">⏳ One a night</button></div>
+<div class="modeSw" role="group" aria-label="How to open the windows"><button type="button" id="mPeek">Peek at all</button><button type="button" id="mWait">One a night</button></div>
 <p class="modeTip" id="modeTip"></p>
 <button type="button" class="santaBtn" id="santaBtn" hidden>✉️ Read my letter to Santa</button>
 <div class="wrap" id="sWrap"><div class="letter cn santa" role="dialog" aria-label="A letter to Santa"><svg class="deco" aria-hidden="true"></svg>
@@ -239,12 +241,13 @@ body.edit .modeSw,body.edit .modeTip{display:none}
  <div class="sb" id="sBody"></div>
  <div class="hs" aria-hidden="true">❤</div>
  <button type="button" id="sClose">Seal it with a kiss</button></div></div>
-<a class="mk-cta" id="mkCta" href="./" hidden>💌 Make one back</a>
-<button type="button" class="mkBtn" id="mkBtn">✍️ Make your own street</button>
+<a class="mk-cta" id="mkCta" href="./" hidden>Make one back</a>
+<button type="button" class="mkBtn" id="mkBtn">Make your own street</button>
 <div class="dock" id="dock"><div class="dk-top"><b>Make your own street</b><span id="dkCount"></span><button type="button" id="dkX" aria-label="Exit">✕</button></div>
  <div class="dk-who"><input id="mkTo" maxlength="24" placeholder="For (their name)"><input id="mkFrom" maxlength="24" placeholder="From (your name)"></div>
  <label class="dk-wait"><input type="checkbox" id="mkWait"> Make them wait: one window a night from Dec 11</label>
- <div class="dk-btns"><button type="button" id="dkPrev">👀 Preview</button><button type="button" id="mkGo">🔗 Get my link</button></div>
+ <button type="button" id="dkFill">Fill with our 15 ideas</button>
+ <div class="dk-btns"><button type="button" id="dkPrev">Preview</button><button type="button" id="mkGo">Get my link</button></div>
  <div class="mk-out" id="mkOut" hidden><input id="mkLink" readonly><button type="button" id="mkCopy">Copy</button><p class="mk-note">Anyone with this link can open it, so only send it to your person.</p></div></div>
 <div class="wrap" id="edWrap"><div class="letter cn ed" role="dialog" aria-label="Write this window"><svg class="deco" aria-hidden="true"></svg>
  <div class="k" id="edK">WINDOW 1</div><div class="big-ico" id="edArt"></div>
@@ -255,7 +258,7 @@ body.edit .modeSw,body.edit .modeTip{display:none}
  <label>Sign-off<input id="edE" maxlength="60" placeholder="love, me"></label>
  <div class="ed-btns"><button type="button" id="edCancel" class="ghost">Cancel</button><button type="button" id="edSave">Save this window</button></div></div></div>
 <div class="toast" id="toast"></div>
-<button type="button" id="rdnSend" hidden>💌 Send this list</button>
+<button type="button" id="rdnSend" hidden>Send this list</button>
 <div id="rdnDim"></div>
 <div id="rdnSS" role="dialog" aria-label="Send these wishes" aria-hidden="true">
 <h3>Send these 15 wishes</h3>
@@ -482,7 +485,7 @@ function build(){sky();temple();shops();decor();stalls();bind();lockMarks();grai
 document.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{OPT[b.dataset.k]=b.dataset.v;document.querySelectorAll(`.opts button[data-k="${b.dataset.k}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));build()}));
 const q=new URLSearchParams(location.search);if(q.get('door'))OPT.door=q.get('door');if(q.get('sky'))OPT.sky=q.get('sky');
 document.querySelectorAll('.opts button').forEach(x=>x.setAttribute('aria-pressed',OPT[x.dataset.k]===x.dataset.v));
-let EDIT=false,DRAFT=null,DRAFTED=new Set();
+let EDIT=false,DRAFT=null,DRAFTED=new Set(),SAMPLE=null;
 const cur=n=>(EDIT?DRAFT:WISH)[n-1];
 let WISH=[["Owala FreeSip bottle", "The 24 oz, any pretty color. I promise I will actually drink water now.", "https://owalalife.com/", 28, "bottle", "stay hydrated, stay cute"], ["rhode blush + lip tint", "The combo. Soft pink blush and the tint that makes my lips look glazed.", "https://rhodeskin.com/", 45, "blush", "glazed & grateful"], ["Jellycat plush or bouquet", "A bunny too cute to ignore, or the flower bouquet that never wilts. Either one wins.", "https://us.jellycat.com/amuseables-bouquet-of-flowers/", 50, "plush", "soft hearts only"], ["lululemon belt bag", "For hot girl walks and Target runs. Any neutral color.", "https://shop.lululemon.com/", 38, "beltbag", "hands free, heart full"], ["Sol de Janeiro mist set", "So I can smell like a beach vacation all winter.", "https://soldejaneiro.com/", 39, "mist", "smelling like summer, xo"], ["LEGO Botanicals orchid", "A cozy date night we build together, and flowers that last forever.", "https://www.lego.com/", 50, "flowers", "build it with me?"], ["Kendra Scott Elisa necklace", "Dainty and gold. I would wear it every single day.", "https://kendrascott.com/the-elisa-necklace.html", 60, "necklace", "close to my heart, always"], ["Comfrt Dreamer blanket", "The softest blanket on earth. Our movie nights just leveled up.", "https://comfrt.com/", 129, "blanket", "save me a spot on the couch"], ["UGG Ultra Mini or Tasman", "Chestnut, my real size. Cozy season is not complete without them.", "https://www.ugg.com/", 120, "boots", "cozy toes, warm hugs"], ["Alo crew neck pullover", "The comfiest pullover ever made. Cream or grey, please.", "https://aloyoga.com/products/u3031rg-accolade-crew-neck-pullover-black", 128, "hoodie", "comfy forever & ever"], ["Hatch Restore 3 sunrise alarm", "So I wake up to a soft sunrise instead of six angry alarms.", "https://www.hatch.co/", 170, "sunrise", "good morning, sunshine"], ["AirPods Pro", "Mine are on their last life. Noise cancelling for my commute, please.", "https://www.apple.com/airpods-pro/", 249, "earbuds", "play our song"], ["Dyson Airwrap", "The big splurge. A salon blowout at home, every day.", "https://www.dyson.com/", 750, "hairtool", "a girl can dream"], ["Spa day: massage, facial, head spa", "All three in one dreamy day. One Spafinder card covers it, and spas run bonus-card deals all December.", "https://www.spafinder.com/", 250, "spa", "relax, it's Christmas"], ["A weekend getaway", "Two nights, somewhere new. Black Friday through Travel Tuesday has the best flight and hotel sales.", "https://www.expedia.com/", 500, "plane", "pack a bag, let's go"]];
 let FROM='';
@@ -545,7 +548,7 @@ const dec=t=>{const x=atob(t.replace(/-/g,'+').replace(/_/g,'/'));return JSON.pa
 const safe=u=>/^https:\/\/[^\s"'<>]+$/i.test(u)?u:'';
 let WAIT=false,SENDER_WAIT=false;try{WAIT=localStorage.getItem('rdnLanternWait')==='1'}catch(e){}
 const unlockDate=n=>new Date(2026,11,10+n),isLocked=n=>WAIT&&!EDIT&&new Date()<unlockDate(n);
-let PERSONAL=false,TO='';
+let PERSONAL=false,TO='';SAMPLE=WISH.map(r=>r.slice());
 try{const m=location.hash.match(/^#w=([A-Za-z0-9_-]+)$/);if(m){const o=dec(m[1]);if(o&&Array.isArray(o.d)&&o.d.length===15){WISH=o.d.map((r,i)=>[String(r[0]||'').slice(0,60),String(r[1]||'').slice(0,220),safe(String(r[2]||'')),+r[3]||0,GT[r[4]]?r[4]:'gift',String(r[5]||ENDS[i]).slice(0,60)]);PERSONAL=true;if(o.k===1){WAIT=true;SENDER_WAIT=true}else if(o.k===0)WAIT=false;if(o.f)FROM=String(o.f).slice(0,24);if(o.t){TO=String(o.t).slice(0,24);const g=document.getElementById('gto');if(g)g.textContent='FOR '+String(o.t).slice(0,24).toUpperCase();const h=document.querySelector('.hint');if(h)h.textContent=`for ${String(o.t).slice(0,24)} · tap a glowing window to open it`}}}}catch(e){}
 try{const dr=JSON.parse(localStorage.getItem('rdnLanternDraft')||'null');if(dr&&Array.isArray(dr.d)&&dr.d.length===15){DRAFT=dr.d;DRAFTED=new Set(dr.done||[])}}catch(e){}
 if(!DRAFT)DRAFT=WISH.map(r=>r.slice());
@@ -641,7 +644,7 @@ hud();
 
 /* ---------- peek at all, or one window a night ---------- */
 function modeUI(){$('mPeek').setAttribute('aria-pressed',!WAIT);$('mWait').setAttribute('aria-pressed',WAIT);$('modeTip').textContent=WAIT?'window 1 opens Dec 11 · window 15 on Christmas Day':'every window is open to peek'}
-function setMode(w){WAIT=w;if(!PERSONAL)try{localStorage.setItem('rdnLanternWait',w?'1':'0')}catch(e){}modeUI();build();sfx('env');toast(w?'⏳ One window a night, starting Dec 11':'👀 Peek mode: all windows unlocked')}
+function setMode(w){WAIT=w;if(!PERSONAL)try{localStorage.setItem('rdnLanternWait',w?'1':'0')}catch(e){}modeUI();build();sfx('env');toast(w?'One window a night, starting Dec 11':'Peek mode: all windows unlocked')}
 if(SENDER_WAIT){document.querySelector('.modeSw').hidden=true}
 $('mPeek').addEventListener('click',()=>setMode(false));$('mWait').addEventListener('click',()=>setMode(true));modeUI();
 /* ---------- toast ---------- */
@@ -669,12 +672,12 @@ $('santaBtn').addEventListener('click',()=>{if(opened.size>=15)openSanta();else{
 $('sClose').addEventListener('click',()=>{$('sWrap').classList.remove('show');sfx('env');toast('Sent to the North Pole ✉️')});
 $('sWrap').addEventListener('click',e=>{if(e.target.id==='sWrap')$('sWrap').classList.remove('show')});
 /* ---------- make your own: edit right on the street ---------- */
-if(PERSONAL){$('mkBtn').hidden=true;$('mkCta').hidden=false;$('mkCta').href=location.pathname+'#make'}
+if(PERSONAL){$('mkBtn').hidden=true;$('mkCta').hidden=false;$('mkCta').href=location.pathname+'?make=1#make'}
 let CUR_ED=0;
 function cnt(){$('dkCount').textContent=`${DRAFTED.size} / 15 written`}
 function saveDraft(){try{localStorage.setItem('rdnLanternDraft',JSON.stringify({d:DRAFT,done:[...DRAFTED],t:$('mkTo').value,f:$('mkFrom').value}))}catch(e){}}
 function enterEdit(){EDIT=true;document.body.classList.add('edit');$('gate').classList.add('gone');document.querySelector('.hint').textContent='tap any window to write your wish';cnt();build();scrollTo({top:0,behavior:'smooth'});music(false)}
-function exitEdit(){EDIT=false;document.body.classList.remove('edit');document.querySelector('.hint').textContent='tap a glowing window to open it';build();if(location.hash==='#make')history.replaceState(null,'',location.pathname)}
+function exitEdit(){EDIT=false;document.body.classList.remove('edit');document.querySelector('.hint').textContent='tap a glowing window to open it';build();if(location.hash==='#make'||location.search)history.replaceState(null,'',location.pathname)}
 $('edChips').innerHTML=Object.entries(GT).map(([k,[l]])=>`<button type="button" data-t="${k}" aria-label="${l}">${ico(k)}<i>${l.split(' /')[0]}</i></button>`).join('');
 let edType='gift';const pick=t=>{edType=GT[t]?t:'gift';$('edArt').innerHTML=ico(edType);$('edPicked').textContent=GT[edType][0];$('edChips').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t))};
 $('edChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick(b.dataset.t);sfx('lantern')}});
@@ -685,11 +688,12 @@ $('edWrap').addEventListener('click',e=>{if(e.target.id==='edWrap')$('edWrap').c
 $('mkBtn').addEventListener('click',enterEdit);$('dkX').addEventListener('click',exitEdit);
 ['mkTo','mkFrom'].forEach(id=>$(id).addEventListener('input',saveDraft));
 const myLink=()=>location.origin+location.pathname+'#w='+enc({v:2,t:$('mkTo').value.trim(),f:$('mkFrom').value.trim(),k:$('mkWait').checked?1:0,d:DRAFT});
+$('dkFill').addEventListener('click',()=>{if(DRAFTED.size&&!confirm('Replace what you wrote with our 15 ideas?'))return;DRAFT=SAMPLE.map(r=>r.slice());DRAFTED=new Set(Array.from({length:15},(_,i)=>i+1));saveDraft();cnt();build();toast('15 ideas filled in. Tap any window to change one')});
 $('mkGo').addEventListener('click',()=>{$('mkLink').value=myLink();$('mkOut').hidden=false;sfx('tree')});
 $('dkPrev').addEventListener('click',()=>{location.href=myLink();location.reload()});
 $('mkCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('mkLink').value);toast('Link copied 🏮')}catch(e){$('mkLink').select();toast('Select the link and copy it')}});
 try{const dr=JSON.parse(localStorage.getItem('rdnLanternDraft')||'null');if(dr){$('mkTo').value=dr.t||'';$('mkFrom').value=dr.f||''}}catch(e){}
-if(location.hash==='#make')enterEdit();
+if(location.hash==='#make'||/[?&]make=1/.test(location.search))enterEdit();
 
 /* ---------- send this list to a friend ---------- */
 {const bt=$('rdnSend'),ss=$('rdnSS'),dim=$('rdnDim');if(!PERSONAL)bt.hidden=false;
