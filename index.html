@@ -239,10 +239,10 @@ function SCENE(id){
   return s;
 }
 const STREETS=[
+ {id:'notre',city:'SÀI GÒN',word:'NOTRE-DAME',label:'SÀI GÒN · DEC ⛪',name:'Notre-Dame Sài Gòn',ds:'Christmas rain at the red-brick cathedral',img:'notre.jpg',st:'⭐',r:'2deg',bg:'#2b2d6b',url:BASE+'notre.html',
+  tale:`<p class="once"><b>I</b>t is raining softly on Christmas Eve in Sài Gòn, and the red-brick cathedral glows with fifteen golden windows.</p><ol><li><i>I.</i>Tap a window, it swings open.</li><li><i>II.</i>Read tonight's postcard.</li><li><i>III.</i>Hang a wish on the tree in the square.</li><li><i>IV.</i>Make your own, send it to your person.</li></ol><p class="end">and the bells ring you home ✦</p>`},
  {id:'lantern',city:'CHOLON',word:'LANTERNS',label:'CHOLON · DEC 🏮',name:'The Lantern Street',ds:'follow the red lanterns to the temple',img:'lantern.jpg',st:'🏮',r:'-2.5deg',bg:'#7a1420',url:BASE+'lantern.html',
   tale:`<p class="once"><b>U</b>nder a sky of red paper lanterns, fifteen rice-paper windows wait on the road to the temple.</p><ol><li><i>I.</i>Step through the red gate.</li><li><i>II.</i>Open a window, read a letter.</li><li><i>III.</i>Watch the wishing tree fill up.</li><li><i>IV.</i>Make your own, send it to your person.</li></ol><p class="end">and the koi swim you home ✦</p>`},
- {id:'notre',city:'SÀI GÒN',word:'NOTRE-DAME',label:'SÀI GÒN · DEC ⛪',name:'Notre-Dame Sài Gòn',ds:'Christmas Eve at the cathedral, wrapped in lights',img:'notre.jpg',st:'⭐',r:'2deg',bg:'#2b2d6b',url:BASE+'notre.html',
-  tale:`<p class="once"><b>O</b>n Christmas Eve the red-brick cathedral is wrapped in a million gold lights, and fifteen stained-glass windows glow for you.</p><ol><li><i>I.</i>Open the cathedral doors.</li><li><i>II.</i>Tap a window, read a letter.</li><li><i>III.</i>Hang a wish on the tree in the square.</li><li><i>IV.</i>Make your own, send it to your person.</li></ol><p class="end">and the bells ring you home ✦</p>`},
  {id:'paris',city:'PARIS',name:'The Painted Grand House',ds:'one grand house, fifteen glowing windows',img:'house.jpg',st:'🏠',r:'-3deg',bg:'#5e1624',url:BASE+'house.html'},
  {id:'alps',city:'ALPS',name:'The Painted Village',ds:'a frozen river, skaters and a windmill',img:'village.jpg',st:'⛸️',r:'2.5deg',bg:'#3d5638',url:BASE+'village.html'},
  {id:'london',city:'LONDON',name:'The Street',ds:'walk past fifteen doors on a snowy night',img:'street.jpg',st:'🚪',r:'-2deg',bg:'#16244f',url:BASE+'street.html'},
@@ -280,7 +280,7 @@ CARDS.forEach(c=>{let d0=null,last=0;const area=c.el.closest('.model')||c.el;con
 $('help').addEventListener('click',()=>{const c=CARDS[Math.max(0,cur)];if(c)c.ft=c.ft?0:180});
 function introFlip(){}
 function cardSize(c){const r=c.cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);if(!r.width)return;c.w=r.width;c.h=r.height;c.cv.width=r.width*d;c.cv.height=r.height*d;c.cv.getContext('2d').setTransform(d,0,0,d,0,0);
-  const n=c.i<5?18+c.i*30:0;c.gf=[...Array(16)].map(()=>({x:Math.random()*c.w,y:Math.random()*c.h,r:.8+Math.random()*1.5,s:.3+Math.random()*.5,p:Math.random()*7}));c.f=[...Array(n)].map(()=>({x:Math.random()*c.w,y:Math.random()*c.h,r:Math.random()<.15?2.4+Math.random()*1.6:.7+Math.random()*1.6,s:.4+Math.random()*.6,p:Math.random()*7,vx:0,vy:0}))}
+  const n=c.i<6?8+c.i*28:0;c.gf=[...Array(16)].map(()=>({x:Math.random()*c.w,y:Math.random()*c.h,r:.8+Math.random()*1.5,s:.3+Math.random()*.5,p:Math.random()*7}));c.f=[...Array(n)].map(()=>({x:Math.random()*c.w,y:Math.random()*c.h,r:Math.random()<.15?2.4+Math.random()*1.6:.7+Math.random()*1.6,s:.4+Math.random()*.6,p:Math.random()*7,vx:0,vy:0}))}
 addEventListener('resize',()=>CARDS.forEach(c=>c.w=0));
 function cardLoop(){requestAnimationFrame(cardLoop);if(!streets.classList.contains('on'))return;const T=performance.now()/1000;if(performance.now()-PT.t>1500)PT.on=false;
   const sl=track.scrollLeft;vel+=((sl-lastSL)-vel)*.35;lastSL=sl;
@@ -291,7 +291,7 @@ function cardLoop(){requestAnimationFrame(cardLoop);if(!streets.classList.contai
     c.oy+=((over?-10:0)-c.oy)*.12;c.sw+=((over?1:0)-c.sw)*.12;
     c.el.style.setProperty('--lift',c.oy.toFixed(1)+'px');c.el.style.setProperty('--sc',(1+c.sw*.035).toFixed(3));c.el.style.setProperty('--sw',(-c.sw*1.5).toFixed(2)+'deg');
     c.tx+=(tx-c.tx)*.08;c.ty+=(ty-c.ty)*.08;c.fl+=(c.ft-c.fl)*.16;if(Math.abs(c.ft-c.fl)<.5)c.fl=c.ft;c.el.style.setProperty('--flip',c.fl.toFixed(1)+'deg');c.el.classList.toggle('flipped',c.fl>90);c.el.style.setProperty('--tx',c.tx.toFixed(2)+'deg');c.el.style.setProperty('--ty',c.ty.toFixed(2)+'deg');c.el.style.setProperty('--gx',gx+'%');c.el.style.setProperty('--gy',gy+'%');
-    const soft=c.i>=5,g=c.cv.getContext('2d'),wind=soft?.08:.12+c.i*.6,fall=soft?.35:.4+c.i*.25,cr=c.cv.getBoundingClientRect(),lx=PT.x-cr.left,ly=PT.y-cr.top;g.clearRect(0,0,c.w,c.h);g.fillStyle='#fff';
+    const soft=c.i>=6,g=c.cv.getContext('2d'),wind=soft?.08:.12+c.i*.6,fall=soft?.35:.4+c.i*.25,cr=c.cv.getBoundingClientRect(),lx=PT.x-cr.left,ly=PT.y-cr.top;g.clearRect(0,0,c.w,c.h);g.fillStyle='#fff';
     c.f.forEach(p=>{if(!still){p.p+=.02;p.x+=wind*(.7+.6*Math.sin(p.p+T))*p.s+Math.sin(p.p)*.3;p.y+=fall*p.s*(1+p.r*.15)}
       if(PT.on){const dx=p.x-lx,dy=p.y-ly,dd=dx*dx+dy*dy,RR=46;if(dd<RR*RR&&dd>.5){const di=Math.sqrt(dd),k=(1-di/RR)*1.8;p.vx+=dx/di*k;p.vy+=dy/di*k}}
       p.vx*=.9;p.vy*=.9;p.x+=p.vx;p.y+=p.vy;if(p.y>c.h+4){p.y=-4;p.x=Math.random()*c.w-wind*20}if(p.x>c.w+6)p.x=-6;if(p.x<-6)p.x=c.w+6;
