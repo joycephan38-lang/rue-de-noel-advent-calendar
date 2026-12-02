@@ -241,6 +241,8 @@ function SCENE(id){
 const STREETS=[
  {id:'lantern',city:'CHOLON',word:'LANTERNS',label:'CHOLON · DEC 🏮',name:'The Lantern Street',ds:'follow the red lanterns to the temple',img:'lantern.jpg',st:'🏮',r:'-2.5deg',bg:'#7a1420',url:BASE+'lantern.html',
   tale:`<p class="once"><b>U</b>nder a sky of red paper lanterns, fifteen rice-paper windows wait on the road to the temple.</p><ol><li><i>I.</i>Step through the red gate.</li><li><i>II.</i>Open a window, read a letter.</li><li><i>III.</i>Watch the wishing tree fill up.</li><li><i>IV.</i>Make your own, send it to your person.</li></ol><p class="end">and the koi swim you home ✦</p>`},
+ {id:'notre',city:'SÀI GÒN',word:'NOTRE-DAME',label:'SÀI GÒN · DEC ⛪',name:'Notre-Dame Sài Gòn',ds:'Christmas Eve at the cathedral, wrapped in lights',img:'notre.jpg',st:'⭐',r:'2deg',bg:'#2b2d6b',url:BASE+'notre.html',
+  tale:`<p class="once"><b>O</b>n Christmas Eve the red-brick cathedral is wrapped in a million gold lights, and fifteen stained-glass windows glow for you.</p><ol><li><i>I.</i>Open the cathedral doors.</li><li><i>II.</i>Tap a window, read a letter.</li><li><i>III.</i>Hang a wish on the tree in the square.</li><li><i>IV.</i>Make your own, send it to your person.</li></ol><p class="end">and the bells ring you home ✦</p>`},
  {id:'paris',city:'PARIS',name:'The Painted Grand House',ds:'one grand house, fifteen glowing windows',img:'house.jpg',st:'🏠',r:'-3deg',bg:'#5e1624',url:BASE+'house.html'},
  {id:'alps',city:'ALPS',name:'The Painted Village',ds:'a frozen river, skaters and a windmill',img:'village.jpg',st:'⛸️',r:'2.5deg',bg:'#3d5638',url:BASE+'village.html'},
  {id:'london',city:'LONDON',name:'The Street',ds:'walk past fifteen doors on a snowy night',img:'street.jpg',st:'🚪',r:'-2deg',bg:'#16244f',url:BASE+'street.html'},
@@ -254,7 +256,7 @@ $('track').innerHTML=STREETS.map(s=>`<article class="slide" aria-label="${s.name
   <div class="info">${s.soon?`<span class="open soon" aria-disabled="true">Coming soon ✨</span>`:`<a class="open" href="${s.url}">${s.open||'Open this street →'}</a>`}<p class="tip">tap the postcard to see how it works</p></div></article>`).join('');
 $('dots').innerHTML=STREETS.map(()=>'<i></i>').join('');
 const track=$('track'),streets=$('streets');let cur=-1;
-const PAPER={lantern:{bg:'#b5341f',ink:'#fbe3b0',ui:'#fbf1dc',btn:'#fbe3b0',btnInk:'#7a1a10'},paris:{bg:'#e6b6c1',ink:'#7a2a4a',ui:'#5a1a34',btn:'#5a1a34',btnInk:'#fbeef0'},alps:{bg:'#6c7a4c',ink:'#f1ead2',ui:'#f6ecd9',btn:'#f6ecd9',btnInk:'#2e3520'},
+const PAPER={notre:{bg:'#2b2d6b',ink:'#ffe38a',ui:'#f4f1ff',btn:'#ffe38a',btnInk:'#23255a'},lantern:{bg:'#b5341f',ink:'#fbe3b0',ui:'#fbf1dc',btn:'#fbe3b0',btnInk:'#7a1a10'},paris:{bg:'#e6b6c1',ink:'#7a2a4a',ui:'#5a1a34',btn:'#5a1a34',btnInk:'#fbeef0'},alps:{bg:'#6c7a4c',ink:'#f1ead2',ui:'#f6ecd9',btn:'#f6ecd9',btnInk:'#2e3520'},
  london:{bg:'#5c6fc7',ink:'#1b2150',ui:'#f6ecd9',btn:'#1b2150',btnInk:'#f6ecd9'},vienna:{bg:'#8a6230',ink:'#f8e2b8',ui:'#fbf1dc',btn:'#f8e2b8',btnInk:'#4a3010'},
  shift:{bg:'#5b2d5c',ink:'#f3d6ec',ui:'#fbeef6',btn:'#f3d6ec',btnInk:'#4a1f4c'},
  booth:{bg:'#1f5d62',ink:'#d6f0ec',ui:'#eefaf8',btn:'#d6f0ec',btnInk:'#123b3f'}};

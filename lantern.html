@@ -26,7 +26,7 @@ h1{margin:4px 0 0;font:600 clamp(27px,7.2vw,44px)/1 'Cormorant Garamond',serif;l
 .hint{margin:2px 0 0;font-style:italic;color:#f3d3b0;font-size:15px}
 .scene{position:relative;margin:4px auto 0;width:100vw;aspect-ratio:452/716}
 .scene svg,.scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.scene canvas{pointer-events:none}
+.scene canvas{pointer-events:none}#grain{position:absolute;inset:0;pointer-events:none;background-size:160px 160px}
 .op{cursor:pointer}
 .lf{transform-box:fill-box;transition:transform 1s cubic-bezier(.3,.8,.3,1)}
 .lf.l{transform-origin:0 50%}.lf.r{transform-origin:100% 50%}
@@ -210,17 +210,17 @@ body.edit .modeSw,body.edit .modeTip{display:none}
 <g id="temple" filter="url(#cut2)"></g>
 <g id="far" filter="url(#cut)"></g>
 <g id="g1"></g>
-<g id="walkers" filter="url(#cut)"></g>
+<g id="walkers"></g>
 <g id="mid" filter="url(#cut)"></g>
 <g id="g2"></g>
 <g id="stalls" filter="url(#cut)"></g>
 <g id="near" filter="url(#cut2)"></g>
 <g id="g3" filter="url(#cut)"></g>
 
-<g id="dragon" filter="url(#cut)"></g>
-<rect x="-560" width="1600" height="760" filter="url(#paper)" pointer-events="none"/>
+<g id="dragon"></g>
+
 </svg>
-<canvas id="snow"></canvas>
+<div id="grain"></div><canvas id="snow"></canvas>
 <div class="hud" id="hudWrap"><button type="button" class="lcd" id="lcd" aria-label="Gift-guessing time saved, in hours"><div class="scr"><div class="row"><span>▮▮▮ ◁)</span><i>HRS</i></div><b><span id="hrs">0</span><small>h</small></b></div><div class="lab">Gift-Guessing Time Saved (hrs)</div></button><span class="plus" id="plus"></span>
   <div class="hp" role="status" aria-live="polite"><div class="hpbar"><svg viewBox="0 0 13 11" aria-hidden="true"><path fill="#111" d="M2 0h3v1H2zM8 0h3v1H8zM1 1h1v1H1zM5 1h1v1H5zM7 1h1v1H7zM11 1h1v1h-1zM0 2h1v4H0zM6 2h1v1H6zM12 2h1v4h-1zM1 6h1v1H1zM11 6h1v1h-1zM2 7h1v1H2zM10 7h1v1h-1zM3 8h1v1H3zM9 8h1v1H9zM4 9h1v1H4zM8 9h1v1H8zM5 10h3v1H5z"/><path fill="#f7a8cc" d="M2 1h3v1h1v1h1V2h1V1h3v1h1v4h-1v1h-1v1H9v1H8v1H5V9H4V8H3V7H2V6H1V2h1z"/><path fill="#ef7fb2" d="M10 3h1v3h-1v1H9v1H8v1H7v1H6V9h1V8h1V7h1V6h1z"/><path fill="#fff" d="M2 2h2v1H3v1H2z"/></svg><div class="track"><div class="fill" id="hpFill"></div></div></div><div class="lvl" id="lvl">Clueless Intern</div></div></div>
 </div>
@@ -457,7 +457,28 @@ function bind(){document.querySelectorAll('.op').forEach(g=>{const open=()=>{con
  if(g.classList.contains('open')){g.classList.remove('open');opened.delete(n);save();newTag=-1;stalls();sfx('close');santaCheck();unhud();return}
  if(!opened.has(n)){opened.add(n);try{localStorage.setItem('rdnLantern',JSON.stringify([...opened]))}catch(e){};newTag=n;stalls();celebrate(n)}sfx('window');g.classList.add('open');setTimeout(()=>showLetter(n),900)};
  g.addEventListener('click',open);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})})}
-function build(){sky();temple();shops();decor();stalls();bind();lockMarks()}
+
+function grainBg(){try{const c=document.createElement('canvas');c.width=c.height=160;const x=c.getContext('2d'),d=x.createImageData(160,160);for(let i=0;i<d.data.length;i+=4){const n=Math.random();d.data[i]=102;d.data[i+1]=51;d.data[i+2]=38;d.data[i+3]=n*n*26}x.putImageData(d,0,0);$('grain').style.backgroundImage='url('+c.toDataURL()+')'}catch(e){}}
+
+function bakeSky(){const g=$('sky');if(!g||!g.innerHTML||!window.XMLSerializer)return;const defs=$('stage').querySelector('defs').outerHTML,X=-560,BW=1600,BH=760,K=2;
+ const src='<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="'+BW*K+'" height="'+BH*K+'" viewBox="'+X+' 0 '+BW+' '+BH+'">'+defs+g.innerHTML+'</svg>';
+ const img=new Image();img.onload=()=>{try{const c=document.createElement('canvas');c.width=BW*K;c.height=BH*K;c.getContext('2d').drawImage(img,0,0);const url=c.toDataURL('image/jpeg',.9);
+  g.innerHTML='<image x="'+X+'" y="0" width="'+BW+'" height="'+BH+'" preserveAspectRatio="none" href="'+url+'"/>'}catch(e){}};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(src)}
+function bakeShadows(){
+ const svg=$('stage');if(!svg||!window.XMLSerializer)return;
+ const defs=svg.querySelector('defs').outerHTML,X=-560,Y=0,BW=1600,BH=760,K=1.25;
+ [['temple',5,4,.65],['far',3,2.6,.6],['mid',3,2.6,.6],['stalls',3,2.6,.6],['near',5,4,.65],['g3',3,2.6,.6]].forEach(([id,dy,sd,op])=>{
+  const g=$(id);if(!g||!g.innerHTML)return;
+  const cl=g.cloneNode(true);cl.removeAttribute('id');cl.removeAttribute('filter');cl.querySelectorAll('.gft,.fw,text').forEach(e=>e.remove());
+  const src='<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="'+BW*K+'" height="'+BH*K+'" viewBox="'+X+' '+Y+' '+BW+' '+BH+'">'+defs+'<filter id="shOnly" x="-10%" y="-10%" width="120%" height="130%"><feGaussianBlur in="SourceAlpha" stdDeviation="'+sd+'"/><feOffset dy="'+dy+'"/><feComponentTransfer><feFuncA type="linear" slope="'+op+'"/></feComponentTransfer><feColorMatrix values="0 0 0 0 .1  0 0 0 0 .012  0 0 0 0 .024  0 0 0 1 0"/></filter><g filter="url(#shOnly)">'+new XMLSerializer().serializeToString(cl)+'</g></svg>';
+  const img=new Image();
+  img.onload=()=>{try{const c=document.createElement('canvas');c.width=BW*K;c.height=BH*K;c.getContext('2d').drawImage(img,0,0);const url=c.toDataURL('image/png');
+    const im=document.createElementNS('http://www.w3.org/2000/svg','image');im.setAttribute('x',X);im.setAttribute('y',Y);im.setAttribute('width',BW);im.setAttribute('height',BH);im.setAttribute('href',url);im.setAttribute('pointer-events','none');im.setAttribute('data-bk',id);const ol=svg.querySelector('image[data-bk="'+id+'"]');if(ol)ol.remove();im.setAttribute('preserveAspectRatio','none');
+    g.parentNode.insertBefore(im,g);g.removeAttribute('filter')}catch(e){}};
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(src);
+ });
+}
+function build(){sky();temple();shops();decor();stalls();bind();lockMarks();grainBg();setTimeout(()=>{bakeSky();bakeShadows()},30)}
 document.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{OPT[b.dataset.k]=b.dataset.v;document.querySelectorAll(`.opts button[data-k="${b.dataset.k}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));build()}));
 const q=new URLSearchParams(location.search);if(q.get('door'))OPT.door=q.get('door');if(q.get('sky'))OPT.sky=q.get('sky');
 document.querySelectorAll('.opts button').forEach(x=>x.setAttribute('aria-pressed',OPT[x.dataset.k]===x.dataset.v));
